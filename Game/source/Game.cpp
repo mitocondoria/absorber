@@ -515,7 +515,7 @@ void grow() {
 	void GameRender()
 	{
 		if (!isGameover && !isClear) {
-			/*RenderSpritePos(background.handle,background.x,background.y,false);*/
+			RenderSpritePos(background.handle,background.x,background.y,false);
 			for (int col = leftUp[1]; col < rightDown[1];col++) {
 				for (int row = leftUp[0];row < rightDown[0];row++) {
 					if (map.materials[col][row].handle == -1) continue;
