@@ -321,12 +321,14 @@ void secureRoute() {
 			int nx = x + dx[i];
 			int ny = y + dy[i];
 			if (nx < 0 || nx >= WORLD_ROW || ny < 0 || ny >= WORLD_COL) continue;
-			if (visited[ny][nx] || (map.materials[ny][nx].kind == "air")) continue;
+			if (visited[ny][nx]) continue;
+			if (map.materials[ny][nx].kind == "air") continue;
 			if (map.materials[ny][nx].kind == "water") 
 			{
 				for (int j = 0;j < 4;j++) {
 					int nnx = nx + dx[j];
 					int nny = ny + dy[j];
+					if (nnx < 0 || nnx >= WORLD_ROW || nny < 0 || nny >= WORLD_COL) continue;
 					if (map.materials[nny][nnx].kind != "root") continue;
 					player.connectMaterials.push_back(map.materials[ny][nx]);
 					break;
@@ -337,6 +339,7 @@ void secureRoute() {
 				for (int j = 0;j < 4;j++) {
 					int nnx = nx + dx[j];
 					int nny = ny + dy[j];
+					if (nnx < 0 || nnx >= WORLD_ROW || nny < 0 || nny >= WORLD_COL) continue;
 					if (map.materials[nny][nnx].kind != "leave") continue;
 					player.connectMaterials.push_back(map.materials[ny][nx]);
 					break;
@@ -363,7 +366,7 @@ void suction() {
 }
 
 void grow() {
-	if (IsKeyPush(VK_LBUTTON))
+	if (IsKeyPress(VK_LBUTTON))
 	{
 		HitBox mousePoint(mouse.x, mouse.y, mouse.width, mouse.height, HitBox::TOP_LEFT);
 		if (isGameover || isClear) {
@@ -454,10 +457,10 @@ void grow() {
 				secureRoute();
 			}
 		}
-		if (IsKeyPush(VK_RBUTTON))
-		{
-			click_mode = 0;
-		}
+	}
+	if (IsKeyPush(VK_RBUTTON))
+	{
+		click_mode = 0;
 	}
 }
 	bool canEnter(std::string s1, std::string s2, int col, int row, Grower grower) {
@@ -511,7 +514,6 @@ void grow() {
 	//	}
 	//	return root;
 	//}
-
 	// 描画
 	void GameRender()
 	{

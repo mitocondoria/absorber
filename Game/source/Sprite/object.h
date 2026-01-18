@@ -17,6 +17,7 @@ public:
 	void setXAndY(float x,float y);
 	Object updatePos(float vecX,float vecY);
 	int handle = -1;
+	int canPutPhoto = -1;
 	float x = 0.0f;
 	float y = 0.0f;
 	float mapX = 0.0f;
