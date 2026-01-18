@@ -395,7 +395,6 @@ void grow() {
 			Root root;
 			int row = mouse.mapX / 32;
 			int col = mouse.mapY / 32;
-			if (!(withinRange(row, 1, WORLD_ROW - 1)) || !(withinRange(col, 1, WORLD_COL - 1)))return;
 			if (canEnter("plant", "root", col, row, root)) {
 				player.water -= root.cost_water;
 				player.light -= root.cost_light;
@@ -417,7 +416,6 @@ void grow() {
 			Stem stem;
 			int row = mouse.mapX / 32;
 			int col = mouse.mapY / 32;
-			if (!(withinRange(row, 1, WORLD_ROW - 1)) || !(withinRange(col, 1, WORLD_COL - 1)))return;
 			if (canEnter("plant", "stem", col, row, stem)) {
 				player.water -= stem.cost_water;
 				player.light -= stem.cost_light;
@@ -439,7 +437,6 @@ void grow() {
 			Leave leave;
 			int row = mouse.mapX / 32;
 			int col = mouse.mapY / 32;
-			if (!(withinRange(row, 1, WORLD_ROW - 1)) || !(withinRange(col, 1, WORLD_COL - 1)))return;
 			if (canEnter("leave", "stem", col, row, leave)) {
 				player.water -= leave.cost_water;
 				player.light -= leave.cost_light;
@@ -464,21 +461,25 @@ void grow() {
 	}
 }
 	bool canEnter(std::string s1, std::string s2, int col, int row, Grower grower) {
+		if (row < 0 || row >= WORLD_ROW || col < 0 || col >= WORLD_COL) return false;
 		if (map.materials[col][row].kind != "air" && map.materials[col][row].kind != "diamond")return false;
 		if (player.water - grower.cost_water <= 0 || player.light - grower.cost_light <= 0) return false;
 		int dx[4]{ 1,-1,0,0 };
 		int dy[4]{ 0,0,1,-1 };
 		for (int i = 0;i < 4;i++) {
+			if (row+dx[i] < 0 || row+dx[i] >= WORLD_ROW || col+dy[i] < 0 || col+dy[i] >= WORLD_COL) continue;
 			if (map.materials[col+dy[i]][row + dx[i]].kind == s1 || map.materials[col + dy[i]][row + dx[i]].kind == s2) return true;
 		}
 		return false;
 	}
 	bool canEnter(std::string s1, int col, int row, Grower grower) {
+		if (row < 0 || row >= WORLD_ROW || col < 0 || col >= WORLD_COL) return false;
 		if (map.materials[col][row].kind != "air" && map.materials[col][row].kind != "diamond")return false;
 		if (player.water - grower.cost_water > 0 && player.light - grower.cost_light > 0) return false;
 		int dx[4]{ 1,-1,0,0 };
 		int dy[4]{ 0,0,1,-1 };
 		for (int i = 0;i < 4;i++) {
+			if (row + dx[i] < 0 || row + dx[i] >= WORLD_ROW || col + dy[i] < 0 || col + dy[i] >= WORLD_COL) continue;
 			if (map.materials[col + dy[i]][row + dx[i]].kind == s1) return true;
 		}
 		return false;
@@ -515,7 +516,7 @@ void grow() {
 	void GameRender()
 	{
 		if (!isGameover && !isClear) {
-			RenderSpritePos(background.handle,background.x,background.y,false);
+			/*RenderSpritePos(background.handle,background.x,background.y,false);*/
 			for (int col = leftUp[1]; col < rightDown[1];col++) {
 				for (int row = leftUp[0];row < rightDown[0];row++) {
 					if (map.materials[col][row].handle == -1) continue;
@@ -614,8 +615,6 @@ void grow() {
 		if (click_mode == 0) return;
 		int world_row = mouse.mapX / 32;
 		int world_col = mouse.mapY / 32;
-		int dx[4]{1,-1,0,0};
-		int dy[4]{0,0,1,-1};
 		Root root;
 		Stem stem;
 		Leave leave;
