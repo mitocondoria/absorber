@@ -8,7 +8,3 @@ void Gauge::setNumberXAndY(float x,float y) {
 	this->numberX = x;
 	this->numberY = y;
 }
-void Gauge::setScaleNum() {
-	this->numberWidth *= this->scale;
-	this->numberHeight *= this->scale;
-}

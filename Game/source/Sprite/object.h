@@ -13,7 +13,7 @@ public:
 		return decrease;
 	}
 	void setPicture(const char* picture);
-	void setPicture(const char* picture,float scale);
+	void setScale(float scale);
 	void setXAndY(float x,float y);
 	Object updatePos(float vecX,float vecY);
 	int handle = -1;

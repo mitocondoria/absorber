@@ -13,11 +13,10 @@ void Object::setPicture(const char* picture) {
 	this->width = GetSpriteTextureWidth(this->handle);
 	this->height = GetSpriteTextureHeight(this->handle);
 }
-void Object::setPicture(const char* picture,float scale) {
-	this->handle = CreateSprite(picture);
+void Object::setScale(float scale) {
 	this->scale = scale;
-	this->width = GetSpriteTextureWidth(this->handle) * scale;
-	this->height = GetSpriteTextureHeight(this->handle) * scale;
+	this->width *= scale;
+	this->height *= scale;
 }
 Object Object::updatePos(float vecX,float vecY) {
 	this->x += vecX;

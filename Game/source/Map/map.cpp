@@ -5,11 +5,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "../Sprite/Treasures/treasure.h"
-std::vector<std::vector<Object>> setWaterMaterial(Object plant, int i, std::vector<std::vector<Object>> materials);
-std::vector<std::vector<Object>> setLightMaterial(Object plant, int i, std::vector<std::vector<Object>> materials);
+std::vector<std::vector<Object>> setWaterMaterial(Object plant, int i, std::vector<std::vector<Object>> materials,int temp_water);
+std::vector<std::vector<Object>> setLightMaterial(Object plant, int i, std::vector<std::vector<Object>> materials,int temp_light);
 Map::Map() {}
 
-void Map::setMaterials(Object plant) {
+void Map::setMaterials(Object plant,int temp_water,int temp_light,Object diamond) {
 	this->materials = std::vector<std::vector<Object>>(WORLD_COL, std::vector<Object>(WORLD_ROW));
 	for (int i = 0;i < this->materials.size();i++) {
 		for (int j = 0;j < this->materials[i].size();j++) {
@@ -26,10 +26,10 @@ void Map::setMaterials(Object plant) {
 	}
 	this->materials[WORLD_COL/2][WORLD_ROW/2] = plant;
 	for (int i = 0;i < WATER_SOURCE_AMOUNT;i++) {
-		this->materials = setWaterMaterial(plant, i, this->materials);
+		this->materials = setWaterMaterial(plant, i, this->materials,temp_water);
 	}
 	for (int i = 0;i < LIGHT_SOURCE_AMOUNT;i++) {
-		this->materials = setLightMaterial(plant, i, this->materials);
+		this->materials = setLightMaterial(plant, i, this->materials,temp_light);
 	}
 	for (int i = 0;i < diamond_num;i++) {
 		bool flg = true;
@@ -39,7 +39,7 @@ void Map::setMaterials(Object plant) {
 			if (sqrt((col - WORLD_COL / 2) * (col - WORLD_COL / 2) + (row - WORLD_ROW / 2) * (row - WORLD_ROW / 2)) > diamond_radius
 				&& materials[col][row].kind == "air") {
 				Treasure treasure;
-				treasure.setPicture("assets/diamond.png");
+				treasure.handle = diamond.handle;
 				treasure.mapX = this->materials[col][row].mapX;
 				treasure.mapY = this->materials[col][row].mapY;
 				treasure.x = this->materials[col][row].x;
@@ -51,7 +51,7 @@ void Map::setMaterials(Object plant) {
 		}
 	}
 }
-std::vector<std::vector<Object>> setWaterMaterial(Object plant,int i, std::vector<std::vector<Object>> materials) {
+std::vector<std::vector<Object>> setWaterMaterial(Object plant,int i, std::vector<std::vector<Object>> materials,int temp_water) {
 	
 	bool able = false;
 	while (!able) {
@@ -72,7 +72,7 @@ std::vector<std::vector<Object>> setWaterMaterial(Object plant,int i, std::vecto
 		for (int j = 0;j < mass;j++) {
 			Object water;
 			water.amount = 100;
-			water.handle = CreateSprite("assets/Material/water_material.png");
+			water.handle = temp_water;
 			water.kind = "water";
 			water.width = GetSpriteTextureWidth(water.handle);
 			water.height = GetSpriteTextureHeight(water.handle);
@@ -104,7 +104,7 @@ std::vector<std::vector<Object>> setWaterMaterial(Object plant,int i, std::vecto
 	}
 	return materials;
 }
-std::vector<std::vector<Object>> setLightMaterial(Object plant, int i,std::vector<std::vector<Object>> materials) {
+std::vector<std::vector<Object>> setLightMaterial(Object plant, int i,std::vector<std::vector<Object>> materials, int temp_light) {
 	bool able = false;
 	while (!able) {
 		int mapX = plant.mapX;
@@ -122,7 +122,7 @@ std::vector<std::vector<Object>> setLightMaterial(Object plant, int i,std::vecto
 		for (int j = 0;j < mass;j++) {
 			Object light;
 			light.amount = 100;
-			light.handle = CreateSprite("assets/Material/light_material.png");
+			light.handle = temp_light;
 			light.kind = "light";
 			light.width = GetSpriteTextureWidth(light.handle);
 			light.height = GetSpriteTextureHeight(light.handle);

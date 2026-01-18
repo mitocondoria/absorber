@@ -21,6 +21,7 @@ void DebugMenu();
 #include "Sprite/Treasures/treasure.h"
 //独自関数
 void RenderNumber(int num, float x, float y, float scale, float space);
+void reset();
 void grow();
 void suction();
 void secureRoute();
@@ -38,29 +39,36 @@ Player player;
 Object gauge_window;
 //植物画像
 Object plant;
-//水画像
+//水ゲージ画像
 Gauge water_gauge;
-//光画像
+//光ゲージ画像
 Gauge light_gauge;
+//光資源画像
+int temp_light;
+//水資源画像
+int temp_water;
 //根画像
 Object root_icon;
 Gauge root_water_gauge;
 Gauge root_light_gauge;
+int temp_root = -1;
 //茎画像
 Object stem_icon;
 Gauge stem_water_gauge;
 Gauge stem_light_gauge;
-//茎画像
+int temp_stem = -1;
+//葉画像
 Object leave_icon;
 Gauge leave_water_gauge;
 Gauge leave_light_gauge;
+int temp_leave = -1;
 //ダイヤモンド画像
 Treasure diamond;
 //資源の増減時間制限
 int material_num_limite = 60;
 //Map
 Map map;
-//マウスの情報
+//マウスの情報a
 Object mouse;
 int click_mode = 0;
 //ゲーム情報
@@ -101,7 +109,8 @@ void GameInitialize()
 	//水ゲージと光ゲージの土台
 	gauge_window.setXAndY(SCREEN_WIDTH - 256, 0);
 	//根源の種画像の設定
-	plant.setPicture("assets/seed.png",0.5f);
+	plant.setPicture("assets/seed.png");
+	plant.setScale(0.5);
 	plant.setXAndY(SCREEN_WIDTH / 2 - plant.width / 2, SCREEN_HEIGHT / 2 - plant.height / 2);
 	plant.mapX = WORLD_WIDTH / 2;
 	plant.mapY = WORLD_HEIGHT / 2;
@@ -110,48 +119,68 @@ void GameInitialize()
 	water_gauge.setPicture("assets/Gauge/water_gauge.png");
 	water_gauge.setXAndY(gauge_window.x, gauge_window.y);
 	water_gauge.setNumberXAndY(SCREEN_WIDTH - water_gauge.numberWidth, water_gauge.y);
+	temp_water = CreateSprite("assets/Material/water_material.png");
 	//光ゲージ
 	light_gauge.setPicture("assets/Gauge/light_gauge.png");
 	light_gauge.setXAndY(gauge_window.x, water_gauge.y + water_gauge.height);
 	light_gauge.setNumberXAndY(SCREEN_WIDTH - light_gauge.numberWidth, light_gauge.y);
+	temp_light = CreateSprite("assets/Material/light_material.png");
 	//根ボタン
 	if (true) {
-		root_icon.setPicture("assets/OperationUi/root_icon.png", 0.7);
+		root_icon.setPicture("assets/OperationUi/root_icon.png");
+		root_icon.setScale(0.7);
 		root_icon.setXAndY(SCREEN_WIDTH - root_icon.width * 1.5, SCREEN_HEIGHT - root_icon.height * 1.5);
-		root_water_gauge.setPicture("assets/Gauge/water_gauge.png", 0.4);
-		root_water_gauge.setScaleNum();
+		root_water_gauge.handle = water_gauge.handle;
+		root_water_gauge.width = GetSpriteTextureWidth(root_water_gauge.handle);
+		root_water_gauge.height = GetSpriteTextureHeight(root_water_gauge.handle);
+		root_water_gauge.setScale(0.4);
 		root_water_gauge.setXAndY(root_icon.x - root_water_gauge.width, root_icon.y + root_icon.height);
 		root_water_gauge.setNumberXAndY(root_icon.x, root_icon.y + root_icon.height);
-		root_light_gauge.setPicture("assets/Gauge/light_gauge.png", 0.4);
-		root_light_gauge.setScaleNum();
+		root_light_gauge.handle = light_gauge.handle;
+		root_light_gauge.width = GetSpriteTextureWidth(root_light_gauge.handle);
+		root_light_gauge.height = GetSpriteTextureHeight(root_light_gauge.handle);
+		root_light_gauge.setScale(0.4);
 		root_light_gauge.setXAndY(root_icon.x + root_icon.width - root_light_gauge.width, root_icon.y + root_icon.height);
 		root_light_gauge.setNumberXAndY(root_icon.x + root_icon.width, root_icon.y + root_icon.height);
+		temp_root = CreateSprite("assets/root.png");
 	}
 	//茎ボタン
 	if (true) {
-		stem_icon.setPicture("assets/OperationUi/stem_icon.png", 0.7);
+		stem_icon.setPicture("assets/OperationUi/stem_icon.png");
+		stem_icon.setScale(0.7);
 		stem_icon.setXAndY(root_icon.x - root_icon.width * 2, root_icon.y);
-		stem_water_gauge.setPicture("assets/Gauge/water_gauge.png", 0.4);
-		stem_water_gauge.setScaleNum();
+		stem_water_gauge.handle = water_gauge.handle;
+		stem_water_gauge.width = GetSpriteTextureWidth(stem_water_gauge.handle);
+		stem_water_gauge.height = GetSpriteTextureHeight(stem_water_gauge.handle);
+		stem_water_gauge.setScale(0.4);
 		stem_water_gauge.setXAndY(stem_icon.x - stem_water_gauge.width, stem_icon.y + stem_icon.height);
 		stem_water_gauge.setNumberXAndY(stem_icon.x, stem_icon.y + stem_icon.height);
-		stem_light_gauge.setPicture("assets/Gauge/light_gauge.png", 0.4);
-		stem_light_gauge.setScaleNum();
+		stem_light_gauge.handle = light_gauge.handle;
+		stem_light_gauge.width = GetSpriteTextureWidth(stem_light_gauge.handle);
+		stem_light_gauge.height = GetSpriteTextureHeight(stem_light_gauge.handle);
+		stem_light_gauge.setScale(0.4);
 		stem_light_gauge.setXAndY(stem_icon.x + stem_icon.width - stem_light_gauge.width, stem_icon.y + stem_icon.height);
 		stem_light_gauge.setNumberXAndY(stem_icon.x + stem_icon.width, stem_icon.y + stem_icon.height);
+		temp_stem = CreateSprite("assets/stem.png");
 	}
 	//葉ボタン
 	if (true) {
-		leave_icon.setPicture("assets/OperationUi/leave_icon.png", 0.7);
+		leave_icon.setPicture("assets/OperationUi/leave_icon.png");
+		leave_icon.setScale(0.7);
 		leave_icon.setXAndY(stem_icon.x - stem_icon.width * 2, stem_icon.y);
-		leave_water_gauge.setPicture("assets/Gauge/water_gauge.png", 0.4);
-		leave_water_gauge.setScaleNum();
+		leave_water_gauge.handle = water_gauge.handle;
+		leave_water_gauge.width = GetSpriteTextureWidth(leave_water_gauge.handle);
+		leave_water_gauge.height = GetSpriteTextureHeight(leave_water_gauge.handle);
+		leave_water_gauge.setScale(0.4);
 		leave_water_gauge.setXAndY(leave_icon.x - leave_water_gauge.width, leave_icon.y + leave_icon.height);
 		leave_water_gauge.setNumberXAndY(leave_icon.x, leave_icon.y + leave_icon.height);
-		leave_light_gauge.setPicture("assets/Gauge/light_gauge.png", 0.4);
-		leave_light_gauge.setScaleNum();
+		leave_light_gauge.handle = light_gauge.handle;
+		leave_light_gauge.width = GetSpriteTextureWidth(leave_light_gauge.handle);
+		leave_light_gauge.height = GetSpriteTextureHeight(leave_light_gauge.handle);
+		leave_light_gauge.setScale(0.4);
 		leave_light_gauge.setXAndY(leave_icon.x + leave_icon.width - leave_light_gauge.width, leave_icon.y + leave_icon.height);
 		leave_light_gauge.setNumberXAndY(leave_icon.x + leave_icon.width, leave_icon.y + leave_icon.height);
+		temp_leave = CreateSprite("assets/leave.png");
 	}
 	//設置予想画像
 	predictionLine = CreateSprite("assets/predictionLine.png");
@@ -160,7 +189,20 @@ void GameInitialize()
 	//マウス
 	mouse.setPicture("assets/mouse.png");
 	//マップ設定
-	map.setMaterials(plant);
+	map.setMaterials(plant,temp_water,temp_light,diamond);
+}
+void reset() {
+	player.haveMaterials(150, 150);
+	player.havePlantBox();
+	player.timer = 0;
+	player.score = 0;
+	click_mode = 0;
+	isGameover = false;
+	isClear = false;
+	plant.setXAndY(SCREEN_WIDTH / 2 - plant.width / 2, SCREEN_HEIGHT / 2 - plant.height / 2);
+	plant.mapX = WORLD_WIDTH / 2;
+	plant.mapY = WORLD_HEIGHT / 2;
+	map.setMaterials(plant, temp_water, temp_light, diamond);
 }
 
 // 終了処理
@@ -177,12 +219,11 @@ void GameFinalize()
 	ReleaseSprite(leave_icon.handle);
 	ReleaseSprite(diamond.handle);
 	ReleaseSprite(predictionLine);
-	for (int i = 0; i < map.materials.size();i++) {
-		for (int j = 0;j < map.materials[i].size();j++) {
-			if (map.materials[i][j].kind == "air") continue;
-			ReleaseSprite(map.materials[i][j].handle);
-		}
-	}
+	ReleaseSprite(temp_root);
+	ReleaseSprite(temp_light);
+	ReleaseSprite(temp_leave);
+	ReleaseSprite(temp_water);
+	ReleaseSprite(temp_stem);
 }
 
 
@@ -233,12 +274,29 @@ float mouseVecY(float y) {
 	return vecY;
 }
 void updatePos(POINT mousePos) {
-	float vecX = mouseVecX(mousePos.x);
-	float vecY = mouseVecY(mousePos.y);
-	if (IsKeyPress('W')) vecY += 5.0f;
-	if (IsKeyPress('S')) vecY -= 5.0f;
-	if (IsKeyPress('A')) vecX += 5.0f;
-	if (IsKeyPress('D')) vecX -= 5.0f;
+	
+	float vecX = 0;
+	float vecY = 0;
+	if (map.materials[0][0].x < map.materials[0][0].mapX) {
+		if (IsKeyPress('A')) vecX += 5.0f;
+		if (mousePos.x <= 0) vecX += 5.0f;
+		if (map.materials[0][0].x + vecX >= map.materials[0][0].mapX) vecX = -map.materials[0][0].x;
+	}
+	if (map.materials[0][WORLD_ROW-1].x > SCREEN_WIDTH) {
+		if (IsKeyPress('D')) vecX += -5.0f;
+		if (mousePos.x >= SCREEN_WIDTH) vecX += -5.0f;
+		if (map.materials[0][WORLD_ROW-1].x + vecX <= SCREEN_WIDTH) vecX = -(map.materials[0][WORLD_ROW-1].x - SCREEN_WIDTH);
+	}
+	if (map.materials[0][0].y < map.materials[0][0].mapY) {
+		if (IsKeyPress('W')) vecY += 5.0f;
+		if (mousePos.y <= 0) vecY += 5.0f;
+		if (map.materials[0][0].y + vecY >= map.materials[0][0].mapY) vecY = -map.materials[0][0].y;
+	}
+	if (map.materials[WORLD_COL - 1][0].y > SCREEN_HEIGHT) {
+		if (IsKeyPress('S')) vecY += -5.0f;
+		if (mousePos.y >= SCREEN_HEIGHT) vecY += -5.0f;
+		if (map.materials[WORLD_COL - 1][0].y + vecY <= SCREEN_HEIGHT) vecY = -(map.materials[WORLD_COL - 1][0].y - SCREEN_HEIGHT);
+	}
 	plant.updatePos(vecX, vecY);
 	for (int i = 0; i < map.materials.size();i++) {
 		for (int j = 0;j < map.materials[i].size();j++) {
@@ -251,12 +309,12 @@ void updatePos(POINT mousePos) {
 				&& map.materials[i][j].y < 0) {
 				leftUp[1] = i;
 			}
-			if (map.materials[i][j].x + map.materials[i][j].width >= SCREEN_WIDTH + 32
-				&& map.materials[i][j].x < SCREEN_WIDTH + 32) {
+			if (map.materials[i][j].x + map.materials[i][j].width >= SCREEN_WIDTH+32
+				&& map.materials[i][j].x < SCREEN_WIDTH+32) {
 				rightDown[0] = j;
 			}
-			if (map.materials[i][j].y + map.materials[i][j].height >= SCREEN_HEIGHT + 32
-				&& map.materials[i][j].y < SCREEN_HEIGHT + 32) {
+			if (map.materials[i][j].y + map.materials[i][j].height >= SCREEN_HEIGHT+32
+				&& map.materials[i][j].y < SCREEN_HEIGHT+32) {
 				rightDown[1] = i;
 			}
 		}
@@ -372,7 +430,7 @@ void grow() {
 		if (isGameover || isClear) {
 			HitBox continueBox(continue_button.x, continue_button.y, continue_button.width, continue_button.height, HitBox::TOP_LEFT);
 			if (HitCheck(mousePoint, continueBox)) {
-				GameInitialize();
+				reset();
 			}
 		}
 		bool first_touch = true;
@@ -407,7 +465,7 @@ void grow() {
 				root.y = map.materials[col][row].y;
 				root.width = map.materials[col][row].width;
 				root.height = map.materials[col][row].height;
-				root.handle = CreateSprite("assets/root.png");
+				root.handle = temp_root;
 				root.kind = "root";
 				if (map.materials[col][row].kind == "diamond") player.clearPoint++;
 				player.score++;
@@ -428,7 +486,7 @@ void grow() {
 				stem.y = map.materials[col][row].y;
 				stem.width = map.materials[col][row].width;
 				stem.height = map.materials[col][row].height;
-				stem.handle = CreateSprite("assets/stem.png");
+				stem.handle = temp_stem;
 				stem.kind = "stem";
 				if (map.materials[col][row].kind == "diamond") player.clearPoint++;
 				player.score++;
@@ -449,7 +507,7 @@ void grow() {
 				leave.y = map.materials[col][row].y;
 				leave.width = map.materials[col][row].width;
 				leave.height = map.materials[col][row].height;
-				leave.handle = CreateSprite("assets/leave.png");
+				leave.handle = temp_leave;
 				leave.kind = "leave";
 				if (map.materials[col][row].kind == "diamond") player.clearPoint++;
 				player.score++;
@@ -519,8 +577,8 @@ void grow() {
 	{
 		if (!isGameover && !isClear) {
 			/*RenderSpritePos(background.handle,background.x,background.y,false);*/
-			for (int col = leftUp[1]; col < rightDown[1];col++) {
-				for (int row = leftUp[0];row < rightDown[0];row++) {
+			for (int col = leftUp[1]; col <= rightDown[1];col++) {
+				for (int row = leftUp[0];row <= rightDown[0];row++) {
 					if (map.materials[col][row].handle == -1) continue;
 					RenderSpriteScale(map.materials[col][row].handle, map.materials[col][row].x, map.materials[col][row].y, map.materials[col][row].scale, false);
 				}
