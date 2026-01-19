@@ -32,6 +32,7 @@ bool withinRange(int num, int min, int max);
 bool canEnter(std::string s1, int col, int row, Grower grower);
 bool canEnter(std::string s1, std::string s2, int col, int row, Grower grower);
 void mousePredictionPlace();
+void mousePredictionPlaceRange();
 //Root setRootDetail(float mapX, float mapY, float width, float height);
 //植物の情報
 Player player;
@@ -78,11 +79,15 @@ bool isClear = false;
 int gameoverPhoto = -1;
 int clearPhoto = -1;
 float leftUp[2];//0がx,1がy
-float rightDown[2];
+float rightDown[2];//0がx,1がy
 Object background;
 Object score_board;
 Object continue_button;
 int predictionLine = -1;
+//タイルの設置
+int dragPoint[2];//0がx,1がy
+int dropPoint[2];//0がx,1がy
+bool isDrag = false;
 // 初期化処理
 void GameInitialize()
 {
@@ -424,7 +429,7 @@ void suction() {
 }
 
 void grow() {
-	if (IsKeyPress(VK_LBUTTON))
+	if (IsKeyPush(VK_LBUTTON))
 	{
 		HitBox mousePoint(mouse.x, mouse.y, mouse.width, mouse.height, HitBox::TOP_LEFT);
 		if (isGameover || isClear) {
@@ -452,7 +457,12 @@ void grow() {
 			click_mode = 3;
 			first_touch = false;
 		}
-		if (click_mode == 1 && first_touch) {
+		if (first_touch) {
+			dragPoint[0] = mouse.mapX / 32;
+			dragPoint[1] = mouse.mapY / 32;
+			isDrag = true;
+		}
+		/*if (click_mode == 1 && first_touch) {
 			Root root;
 			int row = mouse.mapX / 32;
 			int col = mouse.mapY / 32;
@@ -514,11 +524,101 @@ void grow() {
 				map.materials[col][row] = leave;
 				secureRoute();
 			}
+		}*/
+	}
+	if (IsKeyPress(VK_LBUTTON)) {
+		if (isDrag) {
+			dropPoint[0] = mouse.mapX / 32;
+			dropPoint[1] = mouse.mapY / 32;
+		}
+	}
+	if (IsKeyRelease(VK_LBUTTON)) {
+		if (click_mode == 0 || !isDrag) return;
+		isDrag = false;
+		int row = 0;
+		int col = 0;
+		int toRow = 0;
+		int toCol = 0;
+		Root root;
+		Stem stem;
+		Leave leave;
+		if (dropPoint[0] >= dragPoint[0]) {
+			row = dragPoint[0];
+			toRow = dropPoint[0];
+		}
+		else {
+			row = dropPoint[0];
+			toRow = dragPoint[0];
+		}
+		if (dropPoint[1] >= dragPoint[1]) {
+			col = dragPoint[1];
+			toCol = dropPoint[1];
+		}
+		else {
+			col = dropPoint[1];
+			toCol = dragPoint[1];
+		}
+		for (int i = 0;col <= toCol;col++) {
+			for (int j = 0;row <= toRow;row++) {
+				if (click_mode == 1 && canEnter("plant", "root", col, row, root)) {
+					player.water -= root.cost_water;
+					player.light -= root.cost_light;
+					root.mapX = map.materials[col][row].mapX;
+					root.mapY = map.materials[col][row].mapY;
+					root.x = map.materials[col][row].x;
+					root.y = map.materials[col][row].y;
+					root.width = map.materials[col][row].width;
+					root.height = map.materials[col][row].height;
+					root.handle = temp_root;
+					root.kind = "root";
+					if (map.materials[col][row].kind == "diamond") player.clearPoint++;
+					player.score++;
+					map.materials[col][row] = root;
+					secureRoute();
+				}
+				if (click_mode == 2 && canEnter("plant", "stem", col, row, stem)) {
+					player.water -= stem.cost_water;
+					player.light -= stem.cost_light;
+					stem.mapX = map.materials[col][row].mapX;
+					stem.mapY = map.materials[col][row].mapY;
+					stem.x = map.materials[col][row].x;
+					stem.y = map.materials[col][row].y;
+					stem.width = map.materials[col][row].width;
+					stem.height = map.materials[col][row].height;
+					stem.handle = temp_stem;
+					stem.kind = "stem";
+					if (map.materials[col][row].kind == "diamond") player.clearPoint++;
+					player.score++;
+					map.materials[col][row] = stem;
+					secureRoute();
+				}
+				if (click_mode == 3 && canEnter("leave", "stem", col, row, leave)) {
+					player.water -= leave.cost_water;
+					player.light -= leave.cost_light;
+					leave.mapX = map.materials[col][row].mapX;
+					leave.mapY = map.materials[col][row].mapY;
+					leave.x = map.materials[col][row].x;
+					leave.y = map.materials[col][row].y;
+					leave.width = map.materials[col][row].width;
+					leave.height = map.materials[col][row].height;
+					leave.handle = temp_leave;
+					leave.kind = "leave";
+					if (map.materials[col][row].kind == "diamond") player.clearPoint++;
+					player.score++;
+					map.materials[col][row] = leave;
+					secureRoute();
+				}
+			}
 		}
 	}
 	if (IsKeyPush(VK_RBUTTON))
 	{
+		isDrag = false;
 		click_mode = 0;
+		dragPoint[0] = 0;
+		dragPoint[1] = 0;
+		dropPoint[0] = 0;
+		dropPoint[1] = 0;
 	}
 }
 	bool canEnter(std::string s1, std::string s2, int col, int row, Grower grower) {
@@ -579,8 +679,8 @@ void grow() {
 			/*RenderSpritePos(background.handle,background.x,background.y,false);*/
 			for (int col = leftUp[1]; col <= rightDown[1];col++) {
 				for (int row = leftUp[0];row <= rightDown[0];row++) {
-					if (map.materials[col][row].handle == -1) continue;
-					RenderSpriteScale(map.materials[col][row].handle, map.materials[col][row].x, map.materials[col][row].y, map.materials[col][row].scale, false);
+					if(map.materials[col][row].handle != -1)RenderSpriteScale(map.materials[col][row].handle, map.materials[col][row].x, map.materials[col][row].y, map.materials[col][row].scale, false);
+					if (map.materials[col][row].canPutPhoto != -1)RenderSpritePos(map.materials[col][row].handle, map.materials[col][row].x, map.materials[col][row].y, false);
 				}
 			}
 			/*for (int i = 0;i < player.root.size();i++) {
@@ -606,7 +706,12 @@ void grow() {
 			RenderSpritePos(continue_button.handle, continue_button.x, continue_button.y, false);
 		}
 		else {
-			mousePredictionPlace();
+			if (isDrag) {
+				mousePredictionPlaceRange();
+			}
+			else {
+				mousePredictionPlace();
+			}
 			RenderSpriteTiled(hWindowFrame[5], 32, gauge_window.x, gauge_window.y, 256, 64);
 			//水ゲージ
 			RenderSpritePos(water_gauge.handle, water_gauge.x, water_gauge.y, false);
@@ -658,7 +763,7 @@ void grow() {
 		//マウス
 		RenderSpritePos(mouse.handle, mouse.x, mouse.y, false);
 		//デバック用
-		/*RenderNumber(debug, 100, SCREEN_HEIGHT - 100, 0.5f, 30);*/
+		RenderNumber(dropPoint[0], 100, SCREEN_HEIGHT - 100, 0.5f, 30);
 	}
 	void RenderNumber(int num, float x, float y, float scale, float space)
 	{
@@ -669,6 +774,45 @@ void grow() {
 		for (int i = 0; digit <= num; i++) {
 			RenderSpriteScale(hNumber[(num / digit) % 10], x - i * space, y, scale);
 			digit *= 10;
+		}
+	}
+	void mousePredictionPlaceRange() {
+		int row = 0;
+		int col = 0;
+		int toRow = 0;
+		int toCol = 0;
+		Root root;
+		Stem stem;
+		Leave leave;
+		if (dropPoint[0] >= dragPoint[0]) {
+			row = dragPoint[0];
+			toRow = dropPoint[0];
+		}
+		else {
+			row = dropPoint[0];
+			toRow = dragPoint[0];
+		}
+		if (dropPoint[1] >= dragPoint[1]) {
+			col = dragPoint[1];
+			toCol = dropPoint[1];
+		}
+		else {
+			col = dropPoint[1];
+			toCol = dragPoint[1];
+		}
+		for (int i = 0;col <= toCol;col++) {
+			for (int j = 0;row <= toRow;row++) {
+				if ((click_mode != 1 || !canEnter("plant", "root", col, row, root))
+					&& (click_mode != 2 || !canEnter("plant", "stem", col, row, stem))
+					&& (click_mode != 3 || !canEnter("leave", "stem", col, row, leave))) continue;
+
+				int screen_x = row * 32 - plant.mapX + plant.x;
+				int screen_y = col * 32 - plant.mapY + plant.y;
+				if (toRow - row >= 2) {
+					bool temp = false;
+				}
+				RenderSpritePos(predictionLine, screen_x, screen_y, false);
+			}
 		}
 	}
 	void mousePredictionPlace() {

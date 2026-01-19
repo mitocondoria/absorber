@@ -7,6 +7,7 @@
 #include "../Sprite/Treasures/treasure.h"
 std::vector<std::vector<Object>> setWaterMaterial(Object plant, int i, std::vector<std::vector<Object>> materials,int temp_water);
 std::vector<std::vector<Object>> setLightMaterial(Object plant, int i, std::vector<std::vector<Object>> materials,int temp_light);
+std::vector<int> setRandomMass(std::vector<std::vector<Object>> materials, int col, int row);
 Map::Map() {}
 
 void Map::setMaterials(Object plant,int temp_water,int temp_light,Object diamond) {
@@ -81,25 +82,10 @@ std::vector<std::vector<Object>> setWaterMaterial(Object plant,int i, std::vecto
 			water.x = materials[col][row].x;
 			water.y = materials[col][row].y;
 			materials[col][row] = water;
-			switch (rand() % 2 + 1) {
-			case 1:
-				row += (rand() % 2) ? +1.0 : -1.0;
-				if (row < 0) {
-					row = 0;
-				}
-				if (row >= WORLD_ROW) {
-					row = WORLD_ROW - 1;
-				}
-				break;
-			case 2:
-				col += (rand() % 2) ? +1.0 : -1.0;
-				if (col < 0) col = 0;
-				if (col >= WORLD_COL) {
-					col = WORLD_COL - 1;
-				}
-				break;
-			}
-
+			std::string cantEnter;
+			std::vector<int> c_r = setRandomMass(materials, col, row);
+			col = c_r[0];
+			row = c_r[1];
 		}
 	}
 	return materials;
@@ -131,28 +117,43 @@ std::vector<std::vector<Object>> setLightMaterial(Object plant, int i,std::vecto
 			light.x = materials[col][row].x;
 			light.y = materials[col][row].y;
 			materials[col][row] = light;
-			switch (rand() % 2 + 1) {
-			case 1:
-				row += (rand() % 2) ? +1.0 : -1.0;
-				if (row < 0) {
-					row = 0;
-				}
-				if (row >= WORLD_ROW) {
-					row = WORLD_ROW - 1;
-				}
-				break;
-			case 2:
-				col += (rand() % 2) ? +1.0 : -1.0;
-				if (col < 0) {
-					col = 0;
-				}
-				if (col >= WORLD_COL) {
-					col = WORLD_COL - 1;
-				}
-				break;
-			}
-
+			std::vector<int> c_r = setRandomMass(materials, col, row);
+			col = c_r[0];
+			row = c_r[1];
 		}
 	}
 	return materials;
+}
+std::vector<int> setRandomMass(std::vector<std::vector<Object>> materials,int col,int row) {
+	std::string cantEnter;
+	std::vector<int> c_r = std::vector<int>();
+	int vecX = 0;
+	int vecY = 0;
+	switch (rand() % 2 + 1) {
+	case 1:
+		vecX = (rand() % 2 == 0) ? +1.0 : -1.0;
+		if (row + vecX < 0) break;
+		if (row + vecX >= WORLD_ROW) break;
+		cantEnter = materials[col][row + vecX].kind;
+		if (cantEnter == "plant"
+			|| cantEnter == "diamond"
+			|| cantEnter == "water"
+			|| cantEnter == "light") break;
+		row += vecX;
+		break;
+	case 2:
+		vecY = (rand() % 2 == 0) ? +1.0 : -1.0;
+		if (col + vecY < 0) break;
+		if (col + vecY >= WORLD_COL) break;
+		cantEnter = materials[col + vecY][row].kind;
+		if (cantEnter == "plant"
+			|| cantEnter == "diamond"
+			|| cantEnter == "water"
+			|| cantEnter == "light") break;
+		col += vecY;
+		break;
+	}
+	c_r.push_back(col);
+	c_r.push_back(row);
+	return c_r;
 }
