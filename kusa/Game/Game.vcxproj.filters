@@ -1,0 +1,387 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="リソース ファイル">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Source">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Framework">
+      <UniqueIdentifier>{cd792356-381c-4c9f-8e00-9ba7b7bb5e0b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Framework\Helper">
+      <UniqueIdentifier>{a7951257-2823-4f4e-95cf-9cb0aaee5941}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Framework\imgui">
+      <UniqueIdentifier>{166ca1f6-2db2-406e-8422-ed7992f91bb6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Framework\Math">
+      <UniqueIdentifier>{d1fc1570-87ef-4409-840a-91ac1ee13a9d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Sprite">
+      <UniqueIdentifier>{b7ba30ba-2e13-437e-8f4e-b0cf5939b960}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Sprite\gauge">
+      <UniqueIdentifier>{b290c7c0-15d5-4a9c-8b48-dcacf83b2641}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Map">
+      <UniqueIdentifier>{6c2d88cd-dfa6-4ff9-8707-622601b5afc1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\Libraries\Framework\Helper\DDSHelpter.cpp">
+      <Filter>Framework\Helper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\Helper\Font.cpp">
+      <Filter>Framework\Helper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\imgui\imgui.cpp">
+      <Filter>Framework\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\imgui\imgui_demo.cpp">
+      <Filter>Framework\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\imgui\imgui_draw.cpp">
+      <Filter>Framework\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\imgui\imgui_impl_dx11.cpp">
+      <Filter>Framework\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\imgui\imgui_impl_win32.cpp">
+      <Filter>Framework\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\imgui\imgui_widgets.cpp">
+      <Filter>Framework\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\ConstantBuffer.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\DirectX.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\GWLib.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\GWLibExtension.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\IndexBuffer.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\InputLayout.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\Logger.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\ResourceBase.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\Shader.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\Sound.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\Texture.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\VertexBuffer.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\Window.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Game.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\main.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\Helper\2DHelper.cpp">
+      <Filter>Framework\Helper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\Helper\Input.cpp">
+      <Filter>Framework\Helper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Libraries\Framework\Math\Collision.cpp">
+      <Filter>Framework\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="source\UtilityAsset.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="stage.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Player\player.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Sprite\gauge\Gauge.cpp">
+      <Filter>Source\Sprite\gauge</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Sprite\object.cpp">
+      <Filter>Source\Sprite</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Map\map.cpp">
+      <Filter>Source\Map</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Sprite\Plant\Root\root.cpp">
+      <Filter>Source\Sprite</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Sprite\Plant\Stem\stem.cpp">
+      <Filter>Source\Sprite</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Sprite\Plant\Leave\leave.cpp">
+      <Filter>Source\Sprite</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Sprite\Treasures\treasure.cpp">
+      <Filter>Source\Sprite</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Event\eventManager.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Event\some\rain.cpp">
+      <Filter>Source\Sprite</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Event\some\sunny.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Event\some\thunderstorm.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Sound\soundManager.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Math\myMath.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\suction.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\grow.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Operation.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Sprite\Background\background.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\time.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Sprite\Object\cloud.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Title\title.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Click\click.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Sprite\Plant\grower.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Tutorial\tutorial.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Animation\animation.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\clear.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Sprite\Button\button.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Fade\fade.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Scene\SceneManager.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\ResourceParticles\resourceParticles.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Option\option.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Master.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Print\print.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\Libraries\Framework\Helper\DDSHelpter.h">
+      <Filter>Framework\Helper</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\Helper\Font.h">
+      <Filter>Framework\Helper</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\Helper\FontData.h">
+      <Filter>Framework\Helper</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\imgui\imconfig.h">
+      <Filter>Framework\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\imgui\imgui.h">
+      <Filter>Framework\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\imgui\imgui_impl_dx11.h">
+      <Filter>Framework\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\imgui\imgui_impl_win32.h">
+      <Filter>Framework\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\imgui\imgui_internal.h">
+      <Filter>Framework\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\imgui\imstb_rectpack.h">
+      <Filter>Framework\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\imgui\imstb_textedit.h">
+      <Filter>Framework\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\imgui\imstb_truetype.h">
+      <Filter>Framework\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\ConstantBuffer.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\Debug.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\DirectX.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\GWLib.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\GWLibExtension.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\IndexBuffer.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\InputLayout.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\Logger.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\ResourceBase.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\Shader.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\Sound.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\Texture.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\VertexBuffer.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\Window.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Game.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\Helper\2DHelper.h">
+      <Filter>Framework\Helper</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\Helper\Input.h">
+      <Filter>Framework\Helper</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\Math\Collision.h">
+      <Filter>Framework\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\Math\Easing.h">
+      <Filter>Framework\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Libraries\Framework\Math\GWLibMath.h">
+      <Filter>Framework\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="source\UtilityAsset.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="stage.h" />
+    <ClInclude Include="source\Player\player.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Sprite\gauge\Gauge.h">
+      <Filter>Source\Sprite\gauge</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Sprite\object.h">
+      <Filter>Source\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Map\map.h">
+      <Filter>Source\Map</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Sprite\Plant\Root\root.h">
+      <Filter>Source\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Sprite\Plant\Stem\stem.h">
+      <Filter>Source\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Sprite\Plant\Leave\leave.h">
+      <Filter>Source\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Sprite\Plant\grower.h">
+      <Filter>Source\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Sprite\Treasures\treasure.h">
+      <Filter>Source\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Sprite\Background\background.h">
+      <Filter>Source\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Event\event.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Event\eventManager.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Event\some\rain.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Event\some\sunny.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Event\some\thunderstorm.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Master.h">
+      <Filter>Source\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Sound\soundManager.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Math\myMath.h" />
+    <ClInclude Include="source\suction.h" />
+    <ClInclude Include="source\grow.h" />
+    <ClInclude Include="source\Operation.h" />
+    <ClInclude Include="source\time.h" />
+    <ClInclude Include="source\Sprite\Object\cloud.h" />
+    <ClInclude Include="source\Title\title.h" />
+    <ClInclude Include="source\Click\click.h" />
+    <ClInclude Include="source\Tutorial\tutorial.h" />
+    <ClInclude Include="source\Animation\animation.h" />
+    <ClInclude Include="source\clear.h" />
+    <ClInclude Include="source\Sprite\Button\button.h" />
+    <ClInclude Include="source\Fade\fade.h" />
+    <ClInclude Include="source\Scene\SceneManager.h" />
+    <ClInclude Include="source\ResourceParticles\resourceParticles.h" />
+    <ClInclude Include="source\Sprite\Resource\resource.h" />
+    <ClInclude Include="source\Option\option.h" />
+    <ClInclude Include="source\Print\print.h" />
+  </ItemGroup>
+</Project>

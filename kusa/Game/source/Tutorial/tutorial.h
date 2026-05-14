@@ -1,0 +1,17 @@
+#pragma once
+#include <GWLib.h>
+#include "../Operation.h"
+#include "../Master.h"
+#include "../time.h"
+#include "../Animation/animation.h"
+#include "../Sprite/Button/button.h"
+#include "../Scene/SceneManager.h"
+#include "../UtilityAsset.h"
+#include "../Fade/fade.h"
+#include "../Sound/soundManager.h"
+#include "../Option/option.h"
+void tutorialInit();
+void tutorialRelease();
+bool tutorialUpdate();
+bool renderTutorial();
+void resetTutorial();

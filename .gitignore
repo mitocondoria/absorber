@@ -1,0 +1,6 @@
+.vs/ 
+**/.vs/ 
+*.ipch 
+*.VC.db 
+*.suo 
+*.vsidx 

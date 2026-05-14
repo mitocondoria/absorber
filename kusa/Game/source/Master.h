@@ -1,0 +1,16 @@
+#pragma once
+#define SCREEN_WIDTH	1920
+#define SCREEN_HEIGHT	1080
+#define SCALE ((float)SCREEN_WIDTH / 1920.0f + (float)SCREEN_HEIGHT / 1080.0f) / 2.0f
+#define WORLD_ROW	100
+#define WORLD_COL	100
+#define WORLD_WIDTH	WORLD_ROW * 32
+#define WORLD_HEIGHT WORLD_COL * 32
+#define WATER_SOURCE_AMOUNT 15
+#define LIGHT_SOURCE_AMOUNT 15
+#define STONE_SOURCE_AMOUNT 10
+#define MAX_WATER_MASS 20
+#define MAX_LIGHT_MASS 20
+#define MAX_STONE_MASS 10
+
+float magicNum(float num);
